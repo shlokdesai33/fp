@@ -4,10 +4,10 @@
 
 // binary function
 export function curry<A, B, R>(
-	fn: (a: A, b: B) => R,
+  fn: (a: A, b: B) => R,
 ): {
-	(a: A, b: B): R;
-	(a: A): (b: B) => R;
+  (a: A, b: B): R;
+  (a: A): (b: B) => R;
 };
 
 /**
@@ -35,14 +35,14 @@ export function curry<A, B, R>(
  * - Function.length must accurately reflect the parameter count
  */
 export function curry(fn: (...args: unknown[]) => unknown) {
-	// binary function
-	return function $curry(a: unknown, b?: unknown) {
-		return arguments.length === 1
-			? // partial application
-				function $$curry(b: unknown) {
-					return fn(a, b);
-				}
-			: // direct invocation
-				fn(a, b);
-	};
+  // binary function
+  return function $curry(a: unknown, b?: unknown) {
+    return arguments.length === 1
+      ? // partial application
+        function $$curry(b: unknown) {
+          return fn(a, b);
+        }
+      : // direct invocation
+        fn(a, b);
+  };
 }

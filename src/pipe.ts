@@ -1,46 +1,46 @@
 // 2 functions
 export function pipe<A, B, C>(
-	value: A,
-	fn1: (a: Awaited<A>) => B,
-	fn2: (b: Awaited<B>) => C,
+  value: A,
+  fn1: (a: Awaited<A>) => B,
+  fn2: (b: Awaited<B>) => C,
 ): Promise<Awaited<C>>;
 
 // 3 functions
 export function pipe<A, B, C, D>(
-	value: A,
-	fn1: (a: Awaited<A>) => B,
-	fn2: (b: Awaited<B>) => C,
-	fn3: (c: Awaited<C>) => D,
+  value: A,
+  fn1: (a: Awaited<A>) => B,
+  fn2: (b: Awaited<B>) => C,
+  fn3: (c: Awaited<C>) => D,
 ): Promise<Awaited<D>>;
 
 // 4 functions
 export function pipe<A, B, C, D, E>(
-	value: A,
-	fn1: (a: Awaited<A>) => B,
-	fn2: (b: Awaited<B>) => C,
-	fn3: (c: Awaited<C>) => D,
-	fn4: (d: Awaited<D>) => E,
+  value: A,
+  fn1: (a: Awaited<A>) => B,
+  fn2: (b: Awaited<B>) => C,
+  fn3: (c: Awaited<C>) => D,
+  fn4: (d: Awaited<D>) => E,
 ): Promise<Awaited<E>>;
 
 // 5 functions
 export function pipe<A, B, C, D, E, F>(
-	value: A,
-	fn1: (a: Awaited<A>) => B,
-	fn2: (b: Awaited<B>) => C,
-	fn3: (c: Awaited<C>) => D,
-	fn4: (d: Awaited<D>) => E,
-	fn5: (e: Awaited<E>) => F,
+  value: A,
+  fn1: (a: Awaited<A>) => B,
+  fn2: (b: Awaited<B>) => C,
+  fn3: (c: Awaited<C>) => D,
+  fn4: (d: Awaited<D>) => E,
+  fn5: (e: Awaited<E>) => F,
 ): Promise<Awaited<F>>;
 
 // 6 functions
 export function pipe<A, B, C, D, E, F, G>(
-	value: A,
-	fn1: (a: Awaited<A>) => B,
-	fn2: (b: Awaited<B>) => C,
-	fn3: (c: Awaited<C>) => D,
-	fn4: (d: Awaited<D>) => E,
-	fn5: (e: Awaited<E>) => F,
-	fn6: (f: Awaited<F>) => G,
+  value: A,
+  fn1: (a: Awaited<A>) => B,
+  fn2: (b: Awaited<B>) => C,
+  fn3: (c: Awaited<C>) => D,
+  fn4: (d: Awaited<D>) => E,
+  fn5: (e: Awaited<E>) => F,
+  fn6: (f: Awaited<F>) => G,
 ): Promise<Awaited<G>>;
 
 /**
@@ -79,59 +79,59 @@ export function pipe<A, B, C, D, E, F, G>(
  * );
  */
 export async function pipe(
-	value: unknown,
-	...fns: Array<(arg: unknown) => unknown>
+  value: unknown,
+  ...fns: Array<(arg: unknown) => unknown>
 ) {
-	let result = await value;
-	for (let i = 0; i < fns.length; i++) {
-		result = await fns[i]?.(result);
-	}
-	return result;
+  let result = await value;
+  for (let i = 0; i < fns.length; i++) {
+    result = await fns[i]?.(result);
+  }
+  return result;
 }
 
 // 2 functions
 export function pipeSync<A, B, C>(
-	value: A,
-	fn1: (a: A) => B,
-	fn2: (b: B) => C,
+  value: A,
+  fn1: (a: A) => B,
+  fn2: (b: B) => C,
 ): C;
 
 // 3 functions
 export function pipeSync<A, B, C, D>(
-	value: A,
-	fn1: (a: A) => B,
-	fn2: (b: B) => C,
-	fn3: (c: C) => D,
+  value: A,
+  fn1: (a: A) => B,
+  fn2: (b: B) => C,
+  fn3: (c: C) => D,
 ): D;
 
 // 4 functions
 export function pipeSync<A, B, C, D, E>(
-	value: A,
-	fn1: (a: A) => B,
-	fn2: (b: B) => C,
-	fn3: (c: C) => D,
-	fn4: (d: D) => E,
+  value: A,
+  fn1: (a: A) => B,
+  fn2: (b: B) => C,
+  fn3: (c: C) => D,
+  fn4: (d: D) => E,
 ): E;
 
 // 5 functions
 export function pipeSync<A, B, C, D, E, F>(
-	value: A,
-	fn1: (a: A) => B,
-	fn2: (b: B) => C,
-	fn3: (c: C) => D,
-	fn4: (d: D) => E,
-	fn5: (e: E) => F,
+  value: A,
+  fn1: (a: A) => B,
+  fn2: (b: B) => C,
+  fn3: (c: C) => D,
+  fn4: (d: D) => E,
+  fn5: (e: E) => F,
 ): F;
 
 // 6 functions
 export function pipeSync<A, B, C, D, E, F, G>(
-	value: A,
-	fn1: (a: A) => B,
-	fn2: (b: B) => C,
-	fn3: (c: C) => D,
-	fn4: (d: D) => E,
-	fn5: (e: E) => F,
-	fn6: (f: F) => G,
+  value: A,
+  fn1: (a: A) => B,
+  fn2: (b: B) => C,
+  fn3: (c: C) => D,
+  fn4: (d: D) => E,
+  fn5: (e: E) => F,
+  fn6: (f: F) => G,
 ): G;
 
 /**
@@ -159,12 +159,12 @@ export function pipeSync<A, B, C, D, E, F, G>(
  * ); // "Result: 20"
  */
 export function pipeSync(
-	value: unknown,
-	...fns: Array<(arg: unknown) => unknown>
+  value: unknown,
+  ...fns: Array<(arg: unknown) => unknown>
 ) {
-	let result = value;
-	for (let i = 0; i < fns.length; i++) {
-		result = fns[i]?.(result);
-	}
-	return result;
+  let result = value;
+  for (let i = 0; i < fns.length; i++) {
+    result = fns[i]?.(result);
+  }
+  return result;
 }

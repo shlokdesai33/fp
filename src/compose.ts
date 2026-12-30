@@ -1,41 +1,41 @@
 // 2 functions
 export function compose<A extends unknown[], B, C>(
-	fn1: (b: Awaited<B>) => C,
-	fn2: (...args: A) => B,
+  fn1: (b: Awaited<B>) => C,
+  fn2: (...args: A) => B,
 ): (...args: A) => Promise<Awaited<C>>;
 
 // 3 functions
 export function compose<A extends unknown[], B, C, D>(
-	fn1: (c: Awaited<C>) => D,
-	fn2: (b: Awaited<B>) => C,
-	fn3: (...args: A) => B,
+  fn1: (c: Awaited<C>) => D,
+  fn2: (b: Awaited<B>) => C,
+  fn3: (...args: A) => B,
 ): (...args: A) => Promise<Awaited<D>>;
 
 // 4 functions
 export function compose<A extends unknown[], B, C, D, E>(
-	fn1: (d: Awaited<D>) => E,
-	fn2: (c: Awaited<C>) => D,
-	fn3: (b: Awaited<B>) => C,
-	fn4: (...args: A) => B,
+  fn1: (d: Awaited<D>) => E,
+  fn2: (c: Awaited<C>) => D,
+  fn3: (b: Awaited<B>) => C,
+  fn4: (...args: A) => B,
 ): (...args: A) => Promise<Awaited<E>>;
 
 // 5 functions
 export function compose<A extends unknown[], B, C, D, E, F>(
-	fn1: (e: Awaited<E>) => F,
-	fn2: (d: Awaited<D>) => E,
-	fn3: (c: Awaited<C>) => D,
-	fn4: (b: Awaited<B>) => C,
-	fn5: (...args: A) => B,
+  fn1: (e: Awaited<E>) => F,
+  fn2: (d: Awaited<D>) => E,
+  fn3: (c: Awaited<C>) => D,
+  fn4: (b: Awaited<B>) => C,
+  fn5: (...args: A) => B,
 ): (...args: A) => Promise<Awaited<F>>;
 
 // 6 functions
 export function compose<A extends unknown[], B, C, D, E, F, G>(
-	fn1: (f: Awaited<F>) => G,
-	fn2: (e: Awaited<E>) => F,
-	fn3: (d: Awaited<D>) => E,
-	fn4: (c: Awaited<C>) => D,
-	fn5: (b: Awaited<B>) => C,
-	fn6: (...args: A) => B,
+  fn1: (f: Awaited<F>) => G,
+  fn2: (e: Awaited<E>) => F,
+  fn3: (d: Awaited<D>) => E,
+  fn4: (c: Awaited<C>) => D,
+  fn5: (b: Awaited<B>) => C,
+  fn6: (...args: A) => B,
 ): (...args: A) => Promise<Awaited<G>>;
 
 /**
@@ -79,53 +79,53 @@ export function compose<A extends unknown[], B, C, D, E, F, G>(
  * await processOrder(orderData);
  */
 export function compose(...fns: Array<(...args: unknown[]) => unknown>) {
-	return async (...args: unknown[]) => {
-		let result = await fns[fns.length - 1]?.(...args);
-		for (let i = fns.length - 2; i >= 0; i--) {
-			result = await fns[i]?.(result);
-		}
-		return result;
-	};
+  return async (...args: unknown[]) => {
+    let result = await fns[fns.length - 1]?.(...args);
+    for (let i = fns.length - 2; i >= 0; i--) {
+      result = await fns[i]?.(result);
+    }
+    return result;
+  };
 }
 
 // 2 functions
 export function composeSync<A extends unknown[], B, C>(
-	fn1: (b: B) => C,
-	fn2: (...args: A) => B,
+  fn1: (b: B) => C,
+  fn2: (...args: A) => B,
 ): (...args: A) => C;
 
 // 3 functions
 export function composeSync<A extends unknown[], B, C, D>(
-	fn1: (c: C) => D,
-	fn2: (b: B) => C,
-	fn3: (...args: A) => B,
+  fn1: (c: C) => D,
+  fn2: (b: B) => C,
+  fn3: (...args: A) => B,
 ): (...args: A) => D;
 
 // 4 functions
 export function composeSync<A extends unknown[], B, C, D, E>(
-	fn1: (d: D) => E,
-	fn2: (c: C) => D,
-	fn3: (b: B) => C,
-	fn4: (...args: A) => B,
+  fn1: (d: D) => E,
+  fn2: (c: C) => D,
+  fn3: (b: B) => C,
+  fn4: (...args: A) => B,
 ): (...args: A) => E;
 
 // 5 functions
 export function composeSync<A extends unknown[], B, C, D, E, F>(
-	fn1: (e: E) => F,
-	fn2: (d: D) => E,
-	fn3: (c: C) => D,
-	fn4: (b: B) => C,
-	fn5: (...args: A) => B,
+  fn1: (e: E) => F,
+  fn2: (d: D) => E,
+  fn3: (c: C) => D,
+  fn4: (b: B) => C,
+  fn5: (...args: A) => B,
 ): (...args: A) => F;
 
 // 6 functions
 export function composeSync<A extends unknown[], B, C, D, E, F, G>(
-	fn1: (f: F) => G,
-	fn2: (e: E) => F,
-	fn3: (d: D) => E,
-	fn4: (c: C) => D,
-	fn5: (b: B) => C,
-	fn6: (...args: A) => B,
+  fn1: (f: F) => G,
+  fn2: (e: E) => F,
+  fn3: (d: D) => E,
+  fn4: (c: C) => D,
+  fn5: (b: B) => C,
+  fn6: (...args: A) => B,
 ): (...args: A) => G;
 
 /**
@@ -166,11 +166,11 @@ export function composeSync<A extends unknown[], B, C, D, E, F, G>(
  * calculate(5); // "Result: 60" - executes as: ((5 * 2) + 10) * 3
  */
 export function composeSync(...fns: Array<(...args: unknown[]) => unknown>) {
-	return (...args: unknown[]) => {
-		let result = fns[fns.length - 1]?.(...args);
-		for (let i = fns.length - 2; i >= 0; i--) {
-			result = fns[i]?.(result);
-		}
-		return result;
-	};
+  return (...args: unknown[]) => {
+    let result = fns[fns.length - 1]?.(...args);
+    for (let i = fns.length - 2; i >= 0; i--) {
+      result = fns[i]?.(result);
+    }
+    return result;
+  };
 }
